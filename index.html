@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Lost World: Project Zero</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
+#game{position:fixed;inset:0;width:100%;height:100%;border:0}
+#ghost{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse,#172733e8,#020509 78%);color:#e8f5ff;opacity:0;pointer-events:none;transition:opacity 1s;text-align:center}
+#ghost.show{opacity:1}
+#ghost .fog{position:absolute;inset:-20%;background:radial-gradient(ellipse at 25% 70%,#9fc5d533,transparent 38%),radial-gradient(ellipse at 75% 35%,#a8c9df33,transparent 40%);filter:blur(22px);animation:fog 5s ease-in-out infinite alternate}
+#ghost .figure{position:absolute;bottom:12%;width:65px;height:190px;border-radius:48% 48% 18% 18%;background:linear-gradient(#c8e8ff99,#7ba9c633 70%,transparent);filter:blur(5px);opacity:0;box-shadow:0 0 35px #8acaff66;animation:appear 5.5s ease-in-out forwards}
+#ghost .one{left:25%}#ghost .two{right:25%;animation-delay:1.2s}
+#ghost b{z-index:2;font:900 clamp(24px,6vw,54px) system-ui;letter-spacing:4px;text-shadow:0 0 22px #65baff}
+#ghost small{z-index:2;margin-top:16px;font:700 clamp(11px,2vw,16px) system-ui;letter-spacing:2px}
+@keyframes fog{to{transform:translate(3%,-2%)}}@keyframes appear{0%,15%{opacity:0;transform:translateY(20px)}35%,75%{opacity:.7}100%{opacity:0;transform:translateY(-12px)}}
+</style>
+</head>
+<body>
+<iframe id="game" src="PROJECT_ZERO_ULTRA_GRAPHICS.html" allow="autoplay; fullscreen"></iframe>
+<div id="ghost"><div class="fog"></div><div class="figure one"></div><div class="figure two"></div><b>THE GHOST PROTOCOL</b><small>THEY NEVER LEFT THE CRASH SITE...</small></div>
+<script>
+(function(){
+ const frame=document.getElementById('game'),overlay=document.getElementById('ghost');
+ let played=false;
+ function watch(){
+  try{
+   const doc=frame.contentDocument;
+   if(!doc)return;
+   const ending=doc.getElementById('dme');
+   if(!ending)return;
+   const check=()=>{
+    const visible=getComputedStyle(ending).display!=='none';
+    if(visible&&!played){
+     played=true;overlay.classList.add('show');
+     setTimeout(()=>overlay.classList.remove('show'),5900);
+    }
+   };
+   new MutationObserver(check).observe(ending,{attributes:true,attributeFilter:['style','class']});
+   check();
+  }catch(e){console.warn('Ghost Protocol monitor unavailable',e)}
+ }
+ frame.addEventListener('load',watch);
+})();
+</script>
+</body></html>

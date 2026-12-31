@@ -103,7 +103,9 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
     ["function jingle(pan,vol){try{if(!A.ctx||!A.fx||vol<.02)return;","function jingle(pan,vol){try{if(santaFxOff('bells')||!A.ctx||!A.fx||vol<.02)return;"],
     ["function chime(t0,f){try{if(!audio())return;","function chime(t0,f){try{if(santaFxOff('bells')||!audio())return;"],
     ["for(const d of B.deer){const a=ph+d.ph;","for(const d of B.deer){d.g.visible=!santaFxOff('reindeer');const a=ph+d.ph;"],
-    ["if(n>0){const tl=new THREE.Vector3(-3.4,.6,0);","if(n>0&&!santaFxOff('trail')){const tl=new THREE.Vector3(-3.4,.6,0);"]
+    ["if(n>0){const tl=new THREE.Vector3(-3.4,.6,0);","if(n>0&&!santaFxOff('trail')){const tl=new THREE.Vector3(-3.4,.6,0);"],
+    ["let on=1;try{on=localStorage.getItem('lwpz_winter')==='0'?0:1}catch(e){}","let on=1;try{localStorage.setItem('lwpz_winter','1')}catch(e){}"],
+    ["window.LW_WINTER=window.LW_WINTER?0:1;try{localStorage.setItem('lwpz_winter',window.LW_WINTER?'1':'0')}catch(x){}lab()","window.LW_WINTER=1;try{localStorage.setItem('lwpz_winter','1')}catch(x){}lab()"]
    ];
    const fxHelper="const santaFxOff=k=>{try{return JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[k]===0}catch(e){return false}};";
    const santaAnchor="const santaOn=()=>{try{return JSON.parse(localStorage.getItem('lwpzGfx')||'{}').santa!==0}catch(e){return true}};";

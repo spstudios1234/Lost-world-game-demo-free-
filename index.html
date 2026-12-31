@@ -7,6 +7,7 @@
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
 #game{position:fixed;inset:0;width:100%;height:100%;border:0}
+#boot{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 38%,#172b24,#030608 72%);color:#f1f5e9;text-align:center;font-family:system-ui,sans-serif;transition:opacity .35s,visibility .35s}#boot.hide{opacity:0;visibility:hidden;pointer-events:none}#boot .mark{font-size:clamp(25px,6vw,42px);font-weight:950;letter-spacing:2px;color:#d8bd78;text-shadow:0 0 22px #c8a85b55}#boot .sub{font-size:11px;letter-spacing:3px;color:#b9c9bb}#boot .track{width:min(260px,70vw);height:4px;border-radius:9px;background:#26352c;overflow:hidden;margin-top:12px}#boot .track i{display:block;width:35%;height:100%;border-radius:9px;background:linear-gradient(90deg,#719b70,#e4c477);animation:bootmove 1.2s ease-in-out infinite alternate}@keyframes bootmove{to{transform:translateX(185%)}}#boot .retry{display:none;margin-top:12px;padding:10px 17px;border:1px solid #a98d54;border-radius:9px;background:#263329;color:#fff;font-weight:800}
 #ghost{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse,#172733e8,#020509 78%);color:#e8f5ff;opacity:0;pointer-events:none;transition:opacity 1s;text-align:center}
 #ghost.show{opacity:1}
 #ghost .fog{position:absolute;inset:-20%;background:radial-gradient(ellipse at 25% 70%,#9fc5d533,transparent 38%),radial-gradient(ellipse at 75% 35%,#a8c9df33,transparent 40%);filter:blur(22px);animation:fog 5s ease-in-out infinite alternate}
@@ -19,13 +20,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
 </head>
 <body>
 <iframe id="game" src="PROJECT_ZERO_ULTRA_GRAPHICS.html" allow="autoplay; fullscreen"></iframe>
+<div id="boot"><div class="mark">SP STUDIOS</div><div class="sub">THE LOST WORLD: PROJECT ZERO</div><div id="bootmsg">PREPARING YOUR ADVENTURE…</div><div class="track" id="boottrack"><i></i></div><button class="retry" id="bootretry">RETRY LOADING</button></div>
 <div id="ghost"><div class="fog"></div><div class="figure one"></div><div class="figure two"></div><b>THE GHOST PROTOCOL</b><small>THEY NEVER LEFT THE CRASH SITE...</small></div>
 <div id="newyear" aria-hidden="true"><div class="ny-card"><div class="ny-kicker">SP STUDIOS PRESENTS</div><div class="ny-christmas">🎄 MERRY CHRISTMAS 🎄</div><div class="ny-and">AND</div><div class="ny-title">HAPPY NEW YEAR 2027!</div><div class="ny-sub">A NEW YEAR. A NEW ADVENTURE. THE ISLAND AWAITS.</div><div class="ny-foot">THE LOST WORLD: PROJECT ZERO</div></div></div>
 <script>
 (function(){
- const frame=document.getElementById('game'),overlay=document.getElementById('ghost');
- const newyear=document.getElementById('newyear');let greetingShown=false;
- frame.addEventListener('load',()=>{if(greetingShown)return;greetingShown=true;newyear.classList.add('show');setTimeout(()=>newyear.classList.remove('show'),6500)});
+ const frame=document.getElementById('game'),overlay=document.getElementById('ghost'),boot=document.getElementById('boot'),bootmsg=document.getElementById('bootmsg'),boottrack=document.getElementById('boottrack'),bootretry=document.getElementById('bootretry');
+ const newyear=document.getElementById('newyear');let greetingShown=false,waitingForPatchedGame=false;
+ frame.addEventListener('load',()=>{if(waitingForPatchedGame){waitingForPatchedGame=false;boot.classList.add('hide')}if(greetingShown)return;greetingShown=true;newyear.classList.add('show');setTimeout(()=>newyear.classList.remove('show'),6500)});
+ bootretry.addEventListener('click',()=>{bootretry.style.display='none';boottrack.style.display='block';bootmsg.textContent='RETRYING…';start()});
  let played=false;
  function watch(){
   try{
@@ -247,10 +250,10 @@ const affinityCode="function makeAffinityBar(d){\n const c=document.createElemen
    const uiAnchor="function begin(load)";
    if(!html.includes(uiAnchor))throw new Error('Companion UI source anchor missing');
    html=html.replace(uiAnchor,ui+"\n"+uiAnchor);
-   frame.srcdoc=html;
+   waitingForPatchedGame=true;frame.srcdoc=html;
   }catch(e){
    console.error('Graphics upgrade load failed',e);
-   frame.src='PROJECT_ZERO_ULTRA_GRAPHICS.html';
+   bootmsg.textContent='Could not prepare the enhanced game. Check your connection and retry.';boottrack.style.display='none';bootretry.style.display='inline-block';
   }
  }
  start();

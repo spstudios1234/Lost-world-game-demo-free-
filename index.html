@@ -89,7 +89,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    }
    // Santa event: repeat during nighttime gameplay, with independent persisted effect switches.
    const santaFxPatches=[
-    ["const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=12*60*1000,DUR=38;","const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=180*1000,DUR=56;"],
+    ["const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=12*60*1000,DUR=38;","const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=120*1000,DUR=56;"],
     ["ev={t:0,ph:0,acc:0,fx,fz,rx:-fz,rz:fx,bx:P.x,bz:P.z,gy,music:false,ch:[0,0,0],txt:0,pw:0};","ev={t:0,ph:0,acc:0,fx,fz,rx:-fz,rz:fx,bx:P.x,bz:P.z,gy,music:false,ch:[0,0,0],txt:0,pw:0};try{if(window.santaMoon&&!santaFxOff('moon'))window.santaMoon()}catch(e){}"],
     ["if(fired||!started||P.dead||DMLOCK||P.floor||!santaOn())return;","if(!started||P.dead||DMLOCK||P.floor||!santaOn())return;"],
     ["fired=true;if(Date.now()-lastT()<COOL)return;","if(Date.now()-lastT()<COOL)return;"],
@@ -102,6 +102,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
     ["if(!run){if(now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;","if(!run){if(santaFxOff('moon')||now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;"],
     ["function jingle(pan,vol){try{if(!A.ctx||!A.fx||vol<.02)return;","function jingle(pan,vol){try{if(santaFxOff('bells')||!A.ctx||!A.fx||vol<.02)return;"],
     ["function chime(t0,f){try{if(!audio())return;","function chime(t0,f){try{if(santaFxOff('bells')||!audio())return;"],
+    ["clamp(1.15-dist/330,.15,1)*.9","clamp(1.15-dist/330,.15,1)*.18"],
+    [".05*clamp(sv()*1.2,.2,1)",".018*clamp(sv()*1.2,.2,1)"],
     ["for(const d of B.deer){const a=ph+d.ph;","for(const d of B.deer){d.g.visible=!santaFxOff('reindeer');const a=ph+d.ph;"],
     ["if(n>0){const tl=new THREE.Vector3(-3.4,.6,0);","if(n>0&&!santaFxOff('trail')){const tl=new THREE.Vector3(-3.4,.6,0);"],
     ["let on=1;try{on=localStorage.getItem('lwpz_winter')==='0'?0:1}catch(e){}","let on=1;try{localStorage.setItem('lwpz_winter','1')}catch(e){}"],

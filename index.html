@@ -201,7 +201,7 @@ scene.add(P.m);
  try{hatOn=localStorage.getItem('lwpzCharacterHat')!=='0';packOn=localStorage.getItem('lwpzCharacterPack')!=='0';if(P.cap)P.cap.visible=hatOn;customParts.pack.forEach(o=>o.visible=packOn)}catch(e){}
  document.getElementById('pz-hat').onclick=()=>{hatOn=!hatOn;if(P.cap)P.cap.visible=hatOn;try{localStorage.setItem('lwpzCharacterHat',hatOn?'1':'0')}catch(e){}};
  document.getElementById('pz-backpack').onclick=()=>{packOn=!packOn;customParts.pack.forEach(o=>o.visible=packOn);try{localStorage.setItem('lwpzCharacterPack',packOn?'1':'0')}catch(e){}};
- \`;
+ `;
    const characterAnchor='P.m.traverse(o=>o.castShadow=true);scene.add(P.m)';
    if(!html.includes(characterAnchor))throw new Error('Character model anchor missing');
    html=html.replace(characterAnchor,characterUpgrade);

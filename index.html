@@ -89,7 +89,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    }
    // Santa event: repeat during nighttime gameplay, with independent persisted effect switches.
    const santaFxPatches=[
-    ["const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=12*60*1000,DUR=38;","const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=180*1000,DUR=38;"],
+    ["const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=12*60*1000,DUR=38;","const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=180*1000,DUR=56;"],
+    ["ev={t:0,ph:0,acc:0,fx,fz,rx:-fz,rz:fx,bx:P.x,bz:P.z,gy,music:false,ch:[0,0,0],txt:0,pw:0};","ev={t:0,ph:0,acc:0,fx,fz,rx:-fz,rz:fx,bx:P.x,bz:P.z,gy,music:false,ch:[0,0,0],txt:0,pw:0};try{if(window.santaMoon&&!santaFxOff('moon'))window.santaMoon()}catch(e){}"],
+    ["if(!ev.music&&t>3.4){ev.music=true;startMusic()}","if(!ev.music&&t>21.4){ev.music=true;if(!santaFxOff('music'))startMusic()}"],
+    ["if(ev.music&&t>29.5&&!ev.mend){ev.mend=true;stopMusic(5)}","if(ev.music&&t>47.5&&!ev.mend){ev.mend=true;stopMusic(5)}"],
+    ["const u=clamp((t-4)/26,0,1),fly=t>=4&&t<30.5;","const u=clamp((t-22)/26,0,1),fly=t>=22&&t<48.5;"],
+    ["const fade=sm(4,6,t)*(1-sm(28.5,30.3,t));","const fade=sm(22,24,t)*(1-sm(46.5,48.3,t));"],
+    ["const x=t<14?0:t<14.9?sm(14,14.9,t):t<20.3?1:1-sm(20.3,22.2,t);","const x=t<32?0:t<32.9?sm(32,32.9,t):t<38.3?1:1-sm(38.3,40.2,t);"],
     ["if(fired||!started||P.dead||DMLOCK||P.floor||!santaOn())return;","if(!started||P.dead||DMLOCK||P.floor||!santaOn())return;"],
     ["fired=true;if(Date.now()-lastT()<COOL)return;","if(Date.now()-lastT()<COOL)return;"],
     ["if(!run){if(now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;","if(!run){if(santaFxOff('moon')||now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;"],

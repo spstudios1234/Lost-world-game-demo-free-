@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>THE LOST WORLD: PROJECT ZERO — ULTRA + GHOST PROTOCOL</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509;font-family:system-ui,sans-serif}
+#game{position:fixed;inset:0;width:100%;height:100%;border:0;background:#020509}
+#launch{position:fixed;z-index:5;right:12px;top:12px;border:1px solid #8bd9ff;border-radius:10px;padding:10px 13px;background:linear-gradient(135deg,#081a2b,#163c55);color:#e8f8ff;font-weight:900;font-size:11px;letter-spacing:1px}
+#layer{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 44%,#183447dd,#05090ff5 70%,#020407);display:none;align-items:center;justify-content:center;color:#e8f4ff}
+#layer.on{display:flex}
+#card{width:min(90vw,620px);padding:24px 18px;border:1px solid #9bdcff77;border-radius:16px;background:linear-gradient(150deg,#07121df2,#0b1b2bf2);box-shadow:0 0 55px #55bde833;text-align:center}
+#tag{font-size:10px;letter-spacing:3px;color:#91dfff;font-weight:900}
+#fig{height:145px;display:flex;justify-content:center;align-items:center;gap:25px}
+.ghost{width:48px;height:115px;position:relative;opacity:.8;filter:drop-shadow(0 0 13px #9bdcff);animation:float 3s ease-in-out infinite}
+.ghost:before{content:"";position:absolute;top:0;left:8px;width:32px;height:36px;border-radius:50%;background:linear-gradient(#e9f8ff,#7ca9c5)}
+.ghost:after{content:"";position:absolute;top:33px;width:48px;height:82px;background:linear-gradient(90deg,#b9d8e9aa,#eaf8ffdd,#7197b5aa);clip-path:polygon(15% 0,85% 0,100% 100%,78% 86%,60% 100%,42% 87%,20% 100%,0 88%)}
+.ghost:nth-child(2){opacity:.5;transform:scale(.8)}.ghost:nth-child(3){opacity:.35;transform:scale(1.15);filter:blur(1px) drop-shadow(0 0 18px #b3dfff)}
+@keyframes float{50%{transform:translateY(-8px);opacity:1}}
+#signal{font:900 10px ui-monospace,monospace;color:#7ee4ff;letter-spacing:2px;margin:8px}
+#name{font-size:clamp(24px,5vw,38px);font-weight:1000;margin:12px 0;text-shadow:0 0 20px #91dfff88}
+#story{font-size:14px;line-height:1.65;color:#c5d9e7;min-height:76px}
+button.step{padding:11px 18px;border-radius:9px;border:1px solid #8bd9ff;background:#12344a;color:#effaff;font-weight:900;margin:5px}
+#close{background:#17212a;border-color:#607789}
+</style></head>
+<body>
+<iframe id="game" title="The Lost World Project Zero Ultra Graphics" src="https://raw.githubusercontent.com/spstudios1234/Lost-world-game-demo-free-/main/PROJECT_ZERO_ULTRA_GRAPHICS.html" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+<button id="launch">◈ GHOST PROTOCOL</button>
+<div id="layer"><section id="card">
+<div id="tag">SP STUDIOS • CLASSIFIED EVENT</div>
+<div id="fig"><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div></div>
+<div id="signal">SIGNAL LOST // 00:00:00</div><div id="name">GHOST PROTOCOL</div>
+<div id="story">The crash site is quiet. Then the old communicator turns on by itself...</div>
+<button class="step" id="next">BEGIN TRANSMISSION</button><button class="step" id="close">CLOSE</button>
+</section></div>
+<script>
+(function(){
+const scenes=[
+['EVENT 01 // THE WRECKAGE','THE LOST PILOT','A figure appears beside the broken cockpit. The pilot’s voice crackles through the communicator: “Alex... do not follow the lights into the forest. The flight was never an accident.”','PILOT VOICE DETECTED'],
+['EVENT 02 // THE PASSENGER','THE SILENT PASSENGER','A woman-shaped silhouette stands between the trees. She does not speak. She points toward the old crash recorder, then fades into the mist.','UNKNOWN PASSENGER // NO ID'],
+['EVENT 03 // UNKNOWN PRESENCE','THE UNKNOWN ENTITY','The radio fills with static. A much taller shadow appears behind the passenger silhouettes. The communicator records a second heartbeat... then silence.','WARNING // ENTITY NOT IDENTIFIED'],
+['EVENT 04 // CCTV MEMORY','THE IMPOSSIBLE RECORDING','The CCTV replays the crash site. The lost passengers are standing behind Alex. For one frame, the camera shows another Alex — already watching from the darkness.','CCTV FOOTAGE CORRUPTED'],
+['FINAL TRANSMISSION // TO BE CONTINUED','GHOST PROTOCOL: PART 1','“Alex... You were never supposed to come back here...” The signal dies. Somewhere beyond the wreckage, a figure is still watching.','TRANSMISSION ENDED']
+];
+let i=0;const layer=document.getElementById('layer');
+function render(){const s=scenes[i];document.getElementById('tag').textContent=s[0];document.getElementById('name').textContent=s[1];document.getElementById('story').textContent=s[2];document.getElementById('signal').textContent=s[3];document.getElementById('next').textContent=i===4?'REPLAY PROTOCOL':'CONTINUE';}
+function tone(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(118,c.currentTime);o.frequency.exponentialRampToValueAtTime(54,c.currentTime+.65);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.linearRampToValueAtTime(.05,c.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.8);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.82);o.onended=()=>c.close();}catch(e){}}
+document.getElementById('launch').onclick=()=>{i=0;render();layer.classList.add('on');tone();};
+document.getElementById('next').onclick=()=>{i=(i+1)%scenes.length;render();tone();};
+document.getElementById('close').onclick=()=>layer.classList.remove('on');
+})();
+</script></body></html>

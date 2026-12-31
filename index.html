@@ -88,6 +88,48 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    const moveNew="const g=gy(P),oldY=P.y,wasFalling=P.vy<-.8;P.vy-=25*dt;P.y+=P.vy*dt;let landed=0;if(P.y<=g){landed=oldY>g+.12&&wasFalling;P.y=g;P.vy=0}P.m.position.set(P.x,P.y,P.z);{const moving=ml>.1?1:0;P.animT=(P.animT||0)+dt;P.wp=(P.wp||0)+dt*(RUN?12:7)*moving;const q=P.wp,step=Math.sin(q),step2=Math.sin(q+PI),idle=Math.sin(tm*1.65),breath=Math.sin(tm*2.1),crouch=P.crouch?1:0,sprint=RUN?1:0,swing=moving?step:0;P.ll.rotation.x=swing*(.58+.16*sprint);P.rl.rotation.x=-swing*(.58+.16*sprint);P.ll.userData.kn.rotation.x=moving?Math.max(0,Math.sin(q+1.4))*.85:0;P.rl.userData.kn.rotation.x=moving?Math.max(0,Math.sin(q+1.4+PI))*.85:0;P.la.rotation.x=moving?-swing*.62-sprint*.16:-.08+idle*.035;P.ra.rotation.x=moving?step2*.62-.12:-.12-idle*.035;P.la.userData.el.rotation.x=-.22-(moving?Math.max(0,-swing)*.48:0);P.ra.userData.el.rotation.x=-.22-(moving?Math.max(0,swing)*.48:0);P.tor.scale.y=1+breath*.014;P.tor.rotation.x=(sprint?.10:0)+(crouch?.13:0)+(moving?-.035:0);P.tor.rotation.z=moving?Math.sin(q)*.035:idle*.012;P.tor.rotation.y=moving?Math.sin(q)*.045:idle*.018;P.tor.position.y=.74-(crouch?.20:0)+(landed?-.08:0);P.hd.rotation.x=(crouch?.12:0)+(moving?(RUN?-.10:-.035):Math.sin(tm*1.15)*.035);P.hd.rotation.y=moving?Math.sin(q*.5)*.035:Math.sin(tm*.7)*.07;P.hd.rotation.z=moving?Math.sin(q)*.025:Math.sin(tm*.9)*.018;if(landed){P.tor.rotation.x=.22;P.hd.rotation.x=.16;P.landT=.18}if(P.landT>0){P.landT=Math.max(0,P.landT-dt);const settle=P.landT/.18;P.tor.position.y-=.045*settle;P.tor.rotation.x+=.10*settle}const airborne=P.y>g+.18||P.vy>.65;if(airborne&&!P.swim){const rising=P.vy>0;P.tor.rotation.x=rising?-.16:.20;P.tor.rotation.z=Math.sin(tm*7)*.025;P.la.rotation.x=-1.05+(rising?-.12:.22);P.ra.rotation.x=-1.05+(rising?-.12:.22);P.la.userData.el.rotation.x=-.48;P.ra.userData.el.rotation.x=-.48;P.ll.rotation.x=rising?.18:-.22;P.rl.rotation.x=rising?.18:-.22;P.ll.userData.kn.rotation.x=.28;P.rl.userData.kn.rotation.x=.28;P.hd.rotation.x=rising?-.08:.18}if(P.swim){const stroke=Math.sin(tm*5.5);P.tor.rotation.x=.10;P.la.rotation.x=-1.55+stroke*.28;P.ra.rotation.x=-1.55-stroke*.28;P.la.userData.el.rotation.x=-.65;P.ra.userData.el.rotation.x=-.65;P.ll.rotation.x=stroke*.38;P.rl.rotation.x=-stroke*.38;P.hd.rotation.x=.04}if(P.landT>0){P.la.rotation.x=-.55;P.ra.rotation.x=-.55}}";
    if(!html.includes(moveOld))throw new Error('Player movement animation anchor missing');
    html=html.replace(moveOld,moveNew);
+   const characterUpgrade = `// PROJECT ZERO realistic survivor detail pass
+{
+ const mat=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const olive=mat(0x354735,.88),olive2=mat(0x65734c,.82),dark=mat(0x171c19,.82),thread=mat(0xb6a17a,.9),rubber=mat(0x171918,.96),metal=mat(0x9a927b,.38,.72),leather=mat(0x493322,.78),hair=mat(0x21170f,.9);
+ const add=(geo,ma,x,y,z,parent=P.m)=>{const o=new THREE.Mesh(geo,ma);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
+ // Reinforced jacket panels, chest pockets and seams
+ add(new THREE.BoxGeometry(.105,.23,.025),olive,-.092,1.29,.128,P.tor);
+ add(new THREE.BoxGeometry(.105,.23,.025),olive,.092,1.29,.128,P.tor);
+ for(const x of[-1,1]){
+  add(new THREE.BoxGeometry(.075,.085,.025),olive2,x*.092,.37,.145,P.tor);
+  add(new THREE.BoxGeometry(.078,.018,.03),dark,x*.092,.414,.148,P.tor);
+  add(new THREE.BoxGeometry(.012,.12,.018),thread,x*.145,.43,.133,P.tor);
+  add(new THREE.BoxGeometry(.012,.12,.018),thread,x*.145,.27,.133,P.tor);
+  add(new THREE.BoxGeometry(.055,.018,.022),metal,x*.092,.315,.16,P.tor);
+ }
+ // Webbing straps and waist belt
+ for(const x of[-1,1]){const strap=add(new THREE.BoxGeometry(.027,.49,.024),leather,x*.105,.49,.151,P.tor);strap.rotation.z=x*.23}
+ add(new THREE.BoxGeometry(.33,.045,.035),dark,0,.17,.145,P.tor);
+ add(new THREE.BoxGeometry(.055,.055,.018),metal,0,.17,.168,P.tor);
+ // Backpack, flap, side pockets and buckles
+ add(new THREE.BoxGeometry(.31,.43,.16),dark,0,1.31,-.245);
+ add(new THREE.BoxGeometry(.29,.12,.17),olive,0,1.53,-.25);
+ add(new THREE.BoxGeometry(.19,.13,.025),olive2,0,1.28,-.335);
+ for(const x of[-1,1]){
+  add(new THREE.BoxGeometry(.07,.18,.12),olive,x*.185,1.27,-.24);
+  add(new THREE.BoxGeometry(.022,.33,.022),leather,x*.13,1.34,-.145);
+  add(new THREE.BoxGeometry(.045,.035,.02),metal,x*.13,1.2,-.13);
+ }
+ // Boots, toe caps and lace details
+ for(const leg of[P.ll,P.rl]){
+  add(new THREE.BoxGeometry(.13,.035,.28),rubber,0,-.405,.075,leg);
+  add(new THREE.BoxGeometry(.115,.065,.09),leather,0,-.365,.16,leg);
+  for(let j=0;j<3;j++)add(new THREE.BoxGeometry(.055,.008,.012),thread,0,-.30-j*.025,.19,leg);
+ }
+ // Small hair locks follow the existing head animation rig
+ for(let j=0;j<5;j++){const lock=add(new THREE.SphereGeometry(.018,8,6),hair,(j-2)*.027,.105,.015,P.hd);lock.scale.set(1.15,1.8,.8);lock.rotation.z=(j-2)*-.12}
+ P.m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m&&'roughness'in m){m.roughness=Math.max(.42,m.roughness);m.needsUpdate=true}}}});
+}
+scene.add(P.m)`;
+   const characterAnchor='P.m.traverse(o=>o.castShadow=true);scene.add(P.m)';
+   if(!html.includes(characterAnchor))throw new Error('Character model anchor missing');
+   html=html.replace(characterAnchor,characterUpgrade);
    frame.srcdoc=html;
   }catch(e){
    console.error('Graphics upgrade load failed',e);

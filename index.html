@@ -106,8 +106,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
     [".05*clamp(sv()*1.2,.2,1)",".018*clamp(sv()*1.2,.2,1)"],
     ["for(const d of B.deer){const a=ph+d.ph;","for(const d of B.deer){d.g.visible=!santaFxOff('reindeer');const a=ph+d.ph;"],
     ["if(n>0){const tl=new THREE.Vector3(-3.4,.6,0);","if(n>0&&!santaFxOff('trail')){const tl=new THREE.Vector3(-3.4,.6,0);"],
-    ["let on=1;try{on=localStorage.getItem('lwpz_winter')==='0'?0:1}catch(e){}","let on=1;try{localStorage.setItem('lwpz_winter','1')}catch(e){}"],
-    ["window.LW_WINTER=window.LW_WINTER?0:1;try{localStorage.setItem('lwpz_winter',window.LW_WINTER?'1':'0')}catch(x){}lab()","window.LW_WINTER=1;try{localStorage.setItem('lwpz_winter','1')}catch(x){}lab()"]
+    // Keep the original Winter toggle and saved state; the graphics settings add a second control.
    ];
    const fxHelper="const santaFxOff=k=>{try{return JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[k]===0}catch(e){return false}};";
    const santaAnchor="const santaOn=()=>{try{return JSON.parse(localStorage.getItem('lwpzGfx')||'{}').santa!==0}catch(e){return true}};";
@@ -115,7 +114,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    html=html.replace(santaAnchor,santaAnchor+fxHelper);
    for(const [x,y] of santaFxPatches){if(!html.includes(x))throw new Error('Santa effect anchor missing: '+x.slice(0,80));html=html.replace(x,y)}
    const santaRows="row('Santa preview',btns([['Watch now','p']],'',()=>{";
-   const addRows=`const santaOpts=[['Moon silhouette','moon'],['Santa sleigh','sleigh'],['Reindeer','reindeer'],['Golden sparkle trail','trail'],['Santa bells','bells'],['Santa music','music'],['Santa message','message']];santaOpts.forEach(([label,key])=>{let val=1;try{val=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[key]===0?0:1}catch(e){}row(label,btns([['On',1],['Off',0]],val,v=>{try{const q=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}');q[key]=v;localStorage.setItem('lwpzSantaFX',JSON.stringify(q))}catch(e){}build()}))});row('Snowfall',(()=>{const d=document.createElement('div');d.textContent='Always ON · independent of Santa Event';return d})());`;
+   const addRows=`const santaOpts=[['Moon silhouette','moon'],['Santa sleigh','sleigh'],['Reindeer','reindeer'],['Golden sparkle trail','trail'],['Santa bells','bells'],['Santa music','music'],['Santa message','message']];santaOpts.forEach(([label,key])=>{let val=1;try{val=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[key]===0?0:1}catch(e){}row(label,btns([['On',1],['Off',0]],val,v=>{try{const q=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}');q[key]=v;localStorage.setItem('lwpzSantaFX',JSON.stringify(q))}catch(e){}build()}))});{let snow=1;try{snow=localStorage.getItem('lwpz_winter')==='0'?0:1}catch(e){}row('Snowfall',btns([['On',1],['Off',0]],snow,v=>{try{localStorage.setItem('lwpz_winter',v?'1':'0')}catch(e){}window.LW_WINTER=v?1:0;build()}))}`;
    if(!html.includes(santaRows))throw new Error('Santa settings UI anchor missing');
    html=html.replace(santaRows,addRows+santaRows);
    // Keep ambient snowfall independent: do not hide or mute the world's regular snow.

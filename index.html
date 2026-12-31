@@ -91,25 +91,19 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    const santaFxPatches=[
     ["const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=12*60*1000,DUR=38;","const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=180*1000,DUR=56;"],
     ["ev={t:0,ph:0,acc:0,fx,fz,rx:-fz,rz:fx,bx:P.x,bz:P.z,gy,music:false,ch:[0,0,0],txt:0,pw:0};","ev={t:0,ph:0,acc:0,fx,fz,rx:-fz,rz:fx,bx:P.x,bz:P.z,gy,music:false,ch:[0,0,0],txt:0,pw:0};try{if(window.santaMoon&&!santaFxOff('moon'))window.santaMoon()}catch(e){}"],
+    ["if(fired||!started||P.dead||DMLOCK||P.floor||!santaOn())return;","if(!started||P.dead||DMLOCK||P.floor||!santaOn())return;"],
+    ["fired=true;if(Date.now()-lastT()<COOL)return;","if(Date.now()-lastT()<COOL)return;"],
     ["if(!ev.music&&t>3.4){ev.music=true;startMusic()}","if(!ev.music&&t>21.4){ev.music=true;if(!santaFxOff('music'))startMusic()}"],
     ["if(ev.music&&t>29.5&&!ev.mend){ev.mend=true;stopMusic(5)}","if(ev.music&&t>47.5&&!ev.mend){ev.mend=true;stopMusic(5)}"],
-    ["const u=clamp((t-4)/26,0,1),fly=t>=4&&t<30.5;","const u=clamp((t-22)/26,0,1),fly=t>=22&&t<48.5;"],
+    ["const u=clamp((t-4)/26,0,1),fly=t>=4&&t<30.5;B.root.visible=fly;","const u=clamp((t-22)/26,0,1),fly=t>=22&&t<48.5;B.root.visible=fly&&!santaFxOff('sleigh');"],
     ["const fade=sm(4,6,t)*(1-sm(28.5,30.3,t));","const fade=sm(22,24,t)*(1-sm(46.5,48.3,t));"],
-    ["const x=t<14?0:t<14.9?sm(14,14.9,t):t<20.3?1:1-sm(20.3,22.2,t);","const x=t<32?0:t<32.9?sm(32,32.9,t):t<38.3?1:1-sm(38.3,40.2,t);"],
-    ["if(fired||!started||P.dead||DMLOCK||P.floor||!santaOn())return;","if(!started||P.dead||DMLOCK||P.floor||!santaOn())return;"],
-    ["fired=true;if(Date.now()-lastT()<COOL)return;","if(Date.now()-lastT()<COOL)return;"],
-    ["if(!run){if(now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;","if(!run){if(santaFxOff('moon')||now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;"],
+    ["const x=t<14?0:t<14.9?sm(14,14.9,t):t<20.3?1:1-sm(20.3,22.2,t);B.txt.style.opacity=x.toFixed(3);","const x=santaFxOff('message')?0:(t<32?0:t<32.9?sm(32,32.9,t):t<38.3?1:1-sm(38.3,40.2,t));B.txt.style.opacity=x.toFixed(3);"],
     ["function start(){if(!spr){spr=new THREE.Sprite","function start(){if(santaFxOff('moon'))return;if(!spr){spr=new THREE.Sprite"],
-    ["const x=t<14?0:t<14.9?sm(14,14.9,t):t<20.3?1:1-sm(20.3,22.2,t);B.txt.style.opacity=x.toFixed(3);","const x=santaFxOff('message')?0:(t<14?0:t<14.9?sm(14,14.9,t):t<20.3?1:1-sm(20.3,22.2,t));B.txt.style.opacity=x.toFixed(3);"],
-    ["if(fired||!started||P.dead||DMLOCK||P.floor||!santaOn())return;","if(!started||P.dead||DMLOCK||P.floor||!santaOn())return;"],
-    ["fired=true;if(Date.now()-lastT()<COOL)return;","if(Date.now()-lastT()<COOL)return;"],
+    ["if(!run){if(now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;","if(!run){if(santaFxOff('moon')||now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;"],
     ["function jingle(pan,vol){try{if(!A.ctx||!A.fx||vol<.02)return;","function jingle(pan,vol){try{if(santaFxOff('bells')||!A.ctx||!A.fx||vol<.02)return;"],
     ["function chime(t0,f){try{if(!audio())return;","function chime(t0,f){try{if(santaFxOff('bells')||!audio())return;"],
-    ["if(!ev.music&&t>3.4){ev.music=true;startMusic()}","if(!ev.music&&t>3.4){ev.music=true;if(!santaFxOff('music'))startMusic()}"],
-    ["const u=clamp((t-4)/26,0,1),fly=t>=4&&t<30.5;B.root.visible=fly;","const u=clamp((t-4)/26,0,1),fly=t>=4&&t<30.5;B.root.visible=fly&&!santaFxOff('sleigh');"],
     ["for(const d of B.deer){const a=ph+d.ph;","for(const d of B.deer){d.g.visible=!santaFxOff('reindeer');const a=ph+d.ph;"],
-    ["if(n>0){const tl=new THREE.Vector3(-3.4,.6,0);","if(n>0&&!santaFxOff('trail')){const tl=new THREE.Vector3(-3.4,.6,0);"],
-    ["if(!run){if(now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;","if(!run){if(santaFxOff('moon')||now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;"]
+    ["if(n>0){const tl=new THREE.Vector3(-3.4,.6,0);","if(n>0&&!santaFxOff('trail')){const tl=new THREE.Vector3(-3.4,.6,0);"]
    ];
    const fxHelper="const santaFxOff=k=>{try{return JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[k]===0}catch(e){return false}};";
    const santaAnchor="const santaOn=()=>{try{return JSON.parse(localStorage.getItem('lwpzGfx')||'{}').santa!==0}catch(e){return true}};";

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>THE LOST WORLD: PROJECT ZERO — Ghost Protocol</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050608;font-family:Arial,sans-serif}#game{position:fixed;inset:0;width:100%;height:100%;border:0;background:#050608}
+#gpBtn{position:fixed;z-index:20;right:14px;bottom:16px;padding:11px 14px;border:1px solid #b82030;border-radius:8px;background:#12070aee;color:#fff;font-weight:800;font-size:11px;letter-spacing:1.3px}
+#gp{position:fixed;inset:0;z-index:19;display:none;pointer-events:none;background:radial-gradient(ellipse,transparent 15%,#0009 100%)}
+#gp.on{display:block}#fog{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#c8eaff18,transparent);animation:fog 6s ease-in-out infinite}
+#ghost{position:absolute;left:50%;bottom:12%;width:130px;height:260px;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 0 20px #c9eaff)}
+#ghost:before{content:"";position:absolute;left:38px;top:0;width:54px;height:64px;border-radius:50%;background:#dceeff88;box-shadow:0 0 25px #bde5ff}
+#ghost:after{content:"";position:absolute;left:12px;top:55px;width:106px;height:200px;background:linear-gradient(90deg,#cce7ff22,#e6f5ff88,#b4d7f544);clip-path:polygon(30% 0,70% 0,100% 100%,65% 85%,50% 100%,35% 85%,0 100%)}
+#ghost.show{opacity:.82}#caption{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:min(88%,620px);padding:15px;border:1px solid #b8d8eb66;border-radius:8px;background:#05090def;color:#edf7ff;text-align:center;line-height:1.5;opacity:0;box-shadow:0 0 28px #a9dfff22}#caption.show{opacity:1}#who{display:block;color:#b9d8ed;font-size:10px;letter-spacing:2px;margin-bottom:5px}
+#noise{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#d9f2ff14 4px,transparent 5px)}#gp.glitch #noise{opacity:1;animation:noise .15s steps(2) infinite}
+@keyframes fog{50%{transform:translateX(12%);opacity:.5}}@keyframes noise{to{transform:translateY(4px)}}
+</style></head><body>
+<iframe id="game" src="https://raw.githubusercontent.com/spstudios1234/Lost-world-game-demo-free-/main/PROJECT_ZERO_ULTRA_GRAPHICS.html" allow="autoplay; fullscreen; gamepad" title="Ultra graphics game"></iframe>
+<div id="gp"><div id="fog"></div><div id="noise"></div><div id="ghost"></div><div id="caption"><span id="who">DISTRESS SIGNAL</span><span id="line"></span></div></div>
+<button id="gpBtn">GHOST PROTOCOL</button>
+<script>
+(()=>{const gp=document.querySelector('#gp'),ghost=document.querySelector('#ghost'),caption=document.querySelector('#caption'),who=document.querySelector('#who'),line=document.querySelector('#line'),btn=document.querySelector('#gpBtn');let jobs=[],busy=false;
+const beats=[
+['FLIGHT RECORDER // PILOT','Mayday… Mayday… this is Flight 07. If anyone can hear me… stay away from the lights near the wreck.',1],
+['THE LOST PILOT','Alex… you survived the crash. Find the black flight recorder. It remembers what happened.',1],
+['THE SILENT PASSENGER','We were on that plane. We never reached the shore. The signal is coming from beneath the old communication tower.',0],
+['UNKNOWN ENTITY','Project Zero was active before the crash. Trust no voice that knows your name.',0]
+];
+function clear(){jobs.forEach(clearTimeout);jobs=[];busy=false;gp.className='';ghost.className='';caption.className=''}
+function after(fn,ms){jobs.push(setTimeout(fn,ms))}
+function play(){if(busy)return;busy=true;clear();busy=true;gp.className='on glitch';who.textContent='INCOMING DISTRESS SIGNAL';line.textContent='…radio interference…';
+after(()=>{gp.className='on';who.textContent=beats[0][0];line.textContent=beats[0][1];ghost.className='show';caption.className='show'},1800);
+after(()=>{who.textContent=beats[1][0];line.textContent=beats[1][1];ghost.className='show'},8500);
+after(()=>{who.textContent=beats[2][0];line.textContent=beats[2][1];ghost.className='';},15500);
+after(()=>{gp.className='on glitch';who.textContent=beats[3][0];line.textContent=beats[3][1];},22500);
+after(()=>{clear();btn.textContent='REPLAY GHOST PROTOCOL'},30000)}
+btn.addEventListener('click',play);after(play,45000);
+})();
+</script></body></html>

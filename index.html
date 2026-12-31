@@ -14,15 +14,18 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
 #ghost .one{left:25%}#ghost .two{right:25%;animation-delay:1.2s}
 #ghost b{z-index:2;font:900 clamp(24px,6vw,54px) system-ui;letter-spacing:4px;text-shadow:0 0 22px #65baff}
 #ghost small{z-index:2;margin-top:16px;font:700 clamp(11px,2vw,16px) system-ui;letter-spacing:2px}
-@keyframes fog{to{transform:translate(3%,-2%)}}@keyframes appear{0%,15%{opacity:0;transform:translateY(20px)}35%,75%{opacity:.7}100%{opacity:0;transform:translateY(-12px)}}
+#newyear{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:radial-gradient(ellipse at center,#10251de8,#020509ef 78%);color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s,visibility .8s;text-align:center}#newyear.show{opacity:1;visibility:visible}#newyear .ny-card{width:min(560px,94vw);padding:clamp(22px,5vw,42px) 18px;border:1px solid #d4b56c;border-radius:22px;background:linear-gradient(145deg,#14241fef,#080d11f5);box-shadow:0 0 45px #d6ad4b33,inset 0 0 25px #d6ad4b12;animation:ny-rise .8s ease-out both}#newyear .ny-kicker{font:800 11px system-ui;letter-spacing:4px;color:#d9c38d;margin-bottom:22px}#newyear .ny-christmas{font:900 clamp(19px,4.6vw,30px) system-ui;color:#e9f5e9;text-shadow:0 0 18px #45a66a66}#newyear .ny-and{font:700 12px system-ui;letter-spacing:4px;color:#b7c3b9;margin:12px}#newyear .ny-title{font:1000 clamp(29px,7vw,52px) system-ui;line-height:1.08;letter-spacing:1px;color:#f4d477;text-shadow:0 0 24px #d7a83c66}#newyear .ny-sub{font:700 clamp(10px,2.5vw,14px) system-ui;letter-spacing:1.5px;color:#d6e0d8;margin-top:20px}#newyear .ny-foot{font:800 10px system-ui;letter-spacing:2px;color:#9bad9f;margin-top:26px}@keyframes ny-rise{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){#newyear .ny-card{animation:none}}@keyframes fog{to{transform:translate(3%,-2%)}}@keyframes appear{0%,15%{opacity:0;transform:translateY(20px)}35%,75%{opacity:.7}100%{opacity:0;transform:translateY(-12px)}}
 </style>
 </head>
 <body>
 <iframe id="game" src="PROJECT_ZERO_ULTRA_GRAPHICS.html" allow="autoplay; fullscreen"></iframe>
 <div id="ghost"><div class="fog"></div><div class="figure one"></div><div class="figure two"></div><b>THE GHOST PROTOCOL</b><small>THEY NEVER LEFT THE CRASH SITE...</small></div>
+<div id="newyear" aria-hidden="true"><div class="ny-card"><div class="ny-kicker">SP STUDIOS PRESENTS</div><div class="ny-christmas">🎄 MERRY CHRISTMAS 🎄</div><div class="ny-and">AND</div><div class="ny-title">HAPPY NEW YEAR 2027!</div><div class="ny-sub">A NEW YEAR. A NEW ADVENTURE. THE ISLAND AWAITS.</div><div class="ny-foot">THE LOST WORLD: PROJECT ZERO</div></div></div>
 <script>
 (function(){
  const frame=document.getElementById('game'),overlay=document.getElementById('ghost');
+ const newyear=document.getElementById('newyear');let greetingShown=false;
+ frame.addEventListener('load',()=>{if(greetingShown)return;greetingShown=true;newyear.classList.add('show');setTimeout(()=>newyear.classList.remove('show'),6500)});
  let played=false;
  function watch(){
   try{

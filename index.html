@@ -126,7 +126,44 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
  for(let j=0;j<5;j++){const lock=add(new THREE.SphereGeometry(.018,8,6),hair,(j-2)*.027,.105,.015,P.hd);lock.scale.set(1.15,1.8,.8);lock.rotation.z=(j-2)*-.12}
  P.m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m&&'roughness'in m){m.roughness=Math.max(.42,m.roughness);m.needsUpdate=true}}}});
 }
-scene.add(P.m)`;
+scene.add(P.m);
+ // Character customisation: persistent outfit, skin, hair and accessory choices
+ const customParts={jacket:[],pack:[],hair:[]};
+ const remember=(key,obj)=>customParts[key].push(obj);
+ // Track the added jacket/backpack meshes by their positions and materials.
+ P.m.traverse(o=>{if(!o.isMesh)return;const y=o.position.y,z=o.position.z;
+  if(o.material===olive||o.material===olive2||o.material===thread||o.material===leather||o.material===dark||o.material===metal){
+   if(o.parent===P.tor)remember('jacket',o);
+   if(o.parent===P.m&&z<-.18&&y>1.1)remember('pack',o);
+  }
+  if(o.material===hair)remember('hair',o);
+ });
+ const customStyle=document.createElement('style');
+ customStyle.textContent='#pz-custom-open{position:fixed;z-index:99999;right:14px;bottom:14px;border:1px solid #b89a62;border-radius:12px;background:#101a18;color:#fff;padding:12px 16px;font:800 12px system-ui;letter-spacing:1px;box-shadow:0 5px 24px #0009}#pz-custom{position:fixed;z-index:99998;right:12px;bottom:62px;width:min(310px,calc(100vw - 24px));max-height:72vh;overflow:auto;display:none;background:#101713f5;color:#f3f1e8;border:1px solid #7c8b68;border-radius:15px;padding:14px;font:12px system-ui;box-shadow:0 12px 35px #000b}#pz-custom h3{margin:0 0 10px;font-size:16px;letter-spacing:1px}#pz-custom .pz-row{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 12px}#pz-custom button{border:1px solid #63705b;border-radius:8px;background:#273329;color:#fff;padding:8px 10px;font-weight:700}#pz-custom button.sel{border-color:#e4bd70;background:#514126}#pz-custom .pz-swatch{width:34px;height:30px;padding:0;border:2px solid #ffffff55}#pz-custom .pz-close{float:right;background:#4a2424}#pz-custom small{color:#b9c3b4}';
+ document.head.appendChild(customStyle);
+ const open=document.createElement('button');open.id='pz-custom-open';open.textContent='✦ CUSTOMISE ALEX';
+ const panel=document.createElement('div');panel.id='pz-custom';
+ panel.innerHTML='<button class="pz-close" id="pz-custom-close">CLOSE</button><h3>CHARACTER CUSTOMISATION</h3><small>Choose Alex’s survival look. Changes are saved on this device.</small><p><b>OUTFIT PRESETS</b></p><div class="pz-row" id="pz-outfits"><button data-outfit="jungle">JUNGLE</button><button data-outfit="desert">DESERT</button><button data-outfit="tactical">TACTICAL</button><button data-outfit="classic">CLASSIC</button></div><p><b>JACKET COLOUR</b></p><div class="pz-row" id="pz-jacket"></div><p><b>BACKPACK COLOUR</b></p><div class="pz-row" id="pz-pack"></div><p><b>HAIR COLOUR</b></p><div class="pz-row" id="pz-hair"></div><p><b>SKIN TONE</b></p><div class="pz-row" id="pz-skin"></div><div class="pz-row"><button id="pz-hat">TOGGLE SANTA HAT</button><button id="pz-backpack">TOGGLE BACKPACK</button></div><small>Cosmetics only — gameplay stats stay unchanged.</small>';
+ document.body.append(open,panel);
+ const palettes={jacket:[0x354735,0x263b55,0x5b4430,0x25282b,0x7a302b,0x77745b],pack:[0x171c19,0x4a3524,0x263b55,0x6a4a28,0x383b3c],hair:[0x21170f,0x4a2c18,0x6a4930,0x171717,0x8a7656],skin:[0xd9a77a,0xb97850,0x8b563c,0xf0c8a0]};
+ const original={jacket:olive.color.getHex(),pack:dark.color.getHex(),hair:hair.color.getHex(),skin:SK2.color.getHex()};
+ const paint=(items,color)=>items.forEach(o=>{if(o.material&&o.material.color)o.material.color.setHex(color)});
+ const setJacket=c=>{olive.color.setHex(c);olive2.color.setHex(c);customParts.jacket.forEach(o=>{if(o.material===olive||o.material===olive2)o.material.color.setHex(c)});};
+ const setPack=c=>{dark.color.setHex(c);customParts.pack.forEach(o=>{if(o.material===dark)o.material.color.setHex(c)})};
+ const setHair=c=>{hair.color.setHex(c);paint(customParts.hair,c)};
+ const setSkin=c=>{SK2.color.setHex(c);HD2.color.setHex(c)};
+ const addSwatches=(id,colors,fn)=>{const host=document.getElementById(id);colors.forEach(c=>{const b=document.createElement('button');b.className='pz-swatch';b.style.background='#'+c.toString(16).padStart(6,'0');b.title='#'+c.toString(16).padStart(6,'0');b.onclick=()=>fn(c);host.appendChild(b)})};
+ addSwatches('pz-jacket',palettes.jacket,setJacket);addSwatches('pz-pack',palettes.pack,setPack);addSwatches('pz-hair',palettes.hair,setHair);addSwatches('pz-skin',palettes.skin,setSkin);
+ const outfits={jungle:[0x354735,0x171c19,0x21170f,0xd9a77a],desert:[0x9a7848,0x493322,0x4a2c18,0xb97850],tactical:[0x25282b,0x171c19,0x171717,0x8b563c],classic:[0x354735,0x171c19,0x21170f,0xd9a77a]};
+ const apply=(v)=>{setJacket(v[0]);setPack(v[1]);setHair(v[2]);setSkin(v[3]);try{localStorage.setItem('lwpzCharacterLook',JSON.stringify(v))}catch(e){}};
+ document.querySelectorAll('#pz-outfits button').forEach(b=>b.onclick=()=>{apply(outfits[b.dataset.outfit]);document.querySelectorAll('#pz-outfits button').forEach(x=>x.classList.toggle('sel',x===b))});
+ try{const saved=JSON.parse(localStorage.getItem('lwpzCharacterLook')||'null');if(Array.isArray(saved)&&saved.length===4)apply(saved)}catch(e){}
+ let hatOn=true,packOn=true;
+ open.onclick=()=>{panel.style.display=panel.style.display==='block'?'none':'block'};
+ document.getElementById('pz-custom-close').onclick=()=>panel.style.display='none';
+ document.getElementById('pz-hat').onclick=()=>{hatOn=!hatOn;if(P.cap)P.cap.visible=hatOn};
+ document.getElementById('pz-backpack').onclick=()=>{packOn=!packOn;customParts.pack.forEach(o=>o.visible=packOn)};
+ \`;
    const characterAnchor='P.m.traverse(o=>o.castShadow=true);scene.add(P.m)';
    if(!html.includes(characterAnchor))throw new Error('Character model anchor missing');
    html=html.replace(characterAnchor,characterUpgrade);

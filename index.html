@@ -235,7 +235,11 @@ const affinityCode="function makeAffinityBar(d){\n const c=document.createElemen
    const affinityAttackOld="if(b)hurt(b,S.hb===0?10+10*S.spear:4,P)}";
    if(!html.includes(affinityAttackOld))throw new Error('Dinosaur attack anchor missing');
    html=html.replace(affinityAttackOld,"if(b){hurt(b,S.hb===0?10+10*S.spear:4,P);changeAffinity(b,-28);for(const d of dinos)if(d!==b&&!d.tamed&&dist(d,b)<13)changeAffinity(d,-5)}}");
-      const authAnchor="$('ai').onclick=()=>run('in');$('as').onclick=()=>run('up');";
+      const enterOld="function enter(email,label){o.style.display='none';window.lwName=uname(user,email);window.lwEnter(email,label);cloudKick()}";
+   const enterNew="function enter(email,label){o.style.display='none';window.lwName=uname(user,email)||(email==='player@local'?'Guest':'Player');window.lwEnter(email,label);cloudKick()}";
+   if(!html.includes(enterOld))throw new Error('Account display-name anchor missing');
+   html=html.replace(enterOld,enterNew);
+   const authAnchor="$('ai').onclick=()=>run('in');$('as').onclick=()=>run('up');";
    const authPatch="$('ai').onclick=()=>run('in');const authTitle=o.querySelector('h1'),authBack=document.createElement('div'),authSubmit=document.createElement('div');authBack.className='ab l';authBack.textContent='Back to sign in';authBack.style.display='none';authSubmit.className='ab g';authSubmit.textContent='Create account now';authSubmit.style.display='none';$('au').style.display='none';o.insertBefore(authBack,$('ao'));o.insertBefore(authSubmit,$('ao'));$('as').onclick=()=>{authTitle.textContent='CREATE ACCOUNT';$('au').style.display='block';$('ai').style.display='none';$('as').style.display='none';authBack.style.display='block';authSubmit.style.display='block';$('ap').autocomplete='new-password';say('Choose a unique gaming username (3–14 characters).')};authBack.onclick=()=>{authTitle.textContent='SIGN IN';$('au').style.display='none';$('ai').style.display='block';$('as').style.display='block';authBack.style.display='none';authSubmit.style.display='none';$('ap').autocomplete='current-password';say('Sign in with your email and password. Your username loads from your account.')};authSubmit.onclick=()=>run('up');";
    if(!html.includes(authAnchor))throw new Error('Supabase auth UI anchor missing');
    html=html.replace(authAnchor,authPatch);

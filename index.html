@@ -48,43 +48,33 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    if(!response.ok)throw new Error('Game file HTTP '+response.status);
    let html=await response.text();
    const patches=[
-    [`const GPR={
- low:{aa:1,pr:1.25,sh:0,shs:512,rd:110,veg:.45,tseg:170,rain:350,cl:8,wild:0,dn:.6,an:4},
- med:{aa:1,pr:1.6,sh:1,shs:2048,rd:170,veg:.75,tseg:220,rain:700,cl:14,wild:1,dn:.9,an:8},
- high:{aa:1,pr:2,sh:2,shs:3072,rd:240,veg:1,tseg:280,rain:1400,cl:22,wild:2,dn:1,an:16},
-ultra:{aa:1,pr:2.5,sh:2,shs:4096,rd:300,veg:1,tseg:320,rain:2000,cl:30,wild:2,dn:1,an:16}};`,
-    `const GPR={
+    [/const GPR=\\{[\\s\\S]*?\\};/, `const GPR={
  low:{aa:1,pr:1.25,sh:0,shs:512,rd:110,veg:.45,tseg:170,rain:350,cl:8,wild:0,dn:.6,an:4},
  med:{aa:1,pr:1.6,sh:1,shs:1024,rd:170,veg:.75,tseg:220,rain:700,cl:14,wild:1,dn:.9,an:8},
  high:{aa:1,pr:2,sh:2,shs:2048,rd:240,veg:1,tseg:280,rain:1400,cl:22,wild:2,dn:1,an:16},
  extreme:{aa:1,pr:2.25,sh:3,shs:3072,rd:280,veg:1,tseg:320,rain:1800,cl:26,wild:2,dn:1,an:16},
- extensive:{aa:1,pr:2.5,sh:4,shs:4096,rd:300,veg:1,tseg:360,rain:2200,cl:30,wild:2,dn:1,an:16}};`],
-    [`const ua=navigator.userAgent||'',mob=/Android|iPhone|iPad|Mobile/i.test(ua),mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4,def=mob?(mem<=3||cores<=4?'low':'med'):'high',pre=GPR[o.preset]?o.preset:def;`,
-    `const ua=navigator.userAgent||'',mob=/Android|iPhone|iPad|Mobile/i.test(ua),mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4,def=mob?(mem<=3||cores<=4?'low':'med'):'high',saved=o.preset==='ultra'?'extreme':o.preset,pre=GPR[saved]?saved:def;`],
-    [`if(o.sh===0||o.sh===1||o.sh===2){g.sh=o.sh;g.shs=[512,1024,2048][o.sh]}`,
-    `if(Number.isInteger(o.sh)&&o.sh>=0&&o.sh<=4){g.sh=o.sh;g.shs=[512,1024,2048,3072,4096][o.sh]}`],
-    [`const TQ=(GFX.preset=='high'||GFX.preset=='ultra')?1:GFX.preset=='med'?.75:.5`,
-    `const TQ=(GFX.preset=='high'||GFX.preset=='extreme'||GFX.preset=='extensive')?1:GFX.preset=='med'?.75:.5`],
-    [`const PRE=GFX.preset,HI=PRE==='high'||PRE==='ultra',LOW=PRE==='low';`,
-    `const PRE=GFX.preset,HI=PRE==='high'||PRE==='extreme'||PRE==='extensive',LOW=PRE==='low';`],
-    [`const TEXC=new Map(),RANK={low:0,med:1,high:2,ultra:3};`,
-    `const TEXC=new Map(),RANK={low:0,med:1,high:2,extreme:3,extensive:4};`],
-    [`PRE==='ultra'?1.6:1.1`,`PRE==='extensive'?1.8:PRE==='extreme'?1.6:1.1`],
-    [`(p==='high'||p==='ultra')`,`(p==='high'||p==='extreme'||p==='extensive')`],
-    [`if(mob&&p==='ultra')p='high';`,`if(mob&&p==='extensive')p='extreme';`],
-    [`row('Quality (restarts)',btns([['Low','low'],['Medium','med'],['High','high'],['Ultra','ultra']],GFX.preset`,
-    `row('Quality (restarts)',btns([['Low','low'],['Medium','med'],['High','high'],['Extreme','extreme'],['Extensive','extensive']],GFX.preset`],
-    [`slider(50,150,5,GFX.pr*100`,`slider(50,250,5,GFX.pr*100`],
-    [`row('Shadows',btns([['Off',0],['Low',1],['High',2]],GFX.sh,v=>{GFX.sh=v;GFX.shs=[512,1024,2048][v];`,
+ extensive:{aa:1,pr:2.5,sh:4,shs:4096,rd:300,veg:1,tseg:360,rain:2200,cl:30,wild:2,dn:1,an:16},
+ pc:{aa:1,pr:3,sh:4,shs:4096,rd:360,veg:1,tseg:420,rain:2600,cl:36,wild:2,dn:1,an:16}};`],
+    [/const ua=navigator\\.userAgent[\\s\\S]*?pre=GPR\\[o\\.preset\\]\\?o\\.preset:def;/, `const ua=navigator.userAgent||'',mob=/Android|iPhone|iPad|Mobile/i.test(ua),mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4,def=mob?(mem<=3||cores<=4?'low':'med'):'high',saved=o.preset==='ultra'?'extreme':o.preset,pre=GPR[saved]?saved:def;`],
+    [/if\\(o\\.sh===0\\|\\|o\\.sh===1\\|\\|o\\.sh===2\\)\\{g\\.sh=o\\.sh;g\\.shs=\\[[^;]+;/, `if(Number.isInteger(o.sh)&&o.sh>=0&&o.sh<=4){g.sh=o.sh;g.shs=[512,1024,2048,3072,4096][o.sh]}`],
+    [/const TQ=\\(GFX\\.preset==['"]high['"]\\|\\|GFX\\.preset==['"]ultra['"]\\)\\?1:GFX\\.preset==['"]med['"]\\?\\.75:\\.5/, `const TQ=(GFX.preset=='high'||GFX.preset=='extreme'||GFX.preset=='extensive'||GFX.preset=='pc')?1:GFX.preset=='med'?.75:.5`],
+    [/const PRE=GFX\\.preset,HI=PRE===['"]high['"]\\|\\|PRE===['"]ultra['"],LOW=PRE===['"]low['"];/, `const PRE=GFX.preset,HI=PRE==='high'||PRE==='extreme'||PRE==='extensive'||PRE==='pc',LOW=PRE==='low';`],
+    [/const TEXC=new Map\\(\\),RANK=\\{[^}]+\\};/, `const TEXC=new Map(),RANK={low:0,med:1,high:2,extreme:3,extensive:4,pc:5};`],
+    [/PRE===['"]ultra['"]\\?1\\.6:1\\.1/, `PRE==='pc'?2:PRE==='extensive'?1.8:PRE==='extreme'?1.6:1.1`],
+    [/\\(p===['"]high['"]\\|\\|p===['"]ultra['"]\\)/, `(p==='high'||p==='extreme'||p==='extensive'||p==='pc')`],
+    [/if\\(mob&&p===['"]ultra['"]\\)p=['"]high['"];/, `if(mob&&p==='pc')p='extensive';`],
+    [/row\\(['"]Quality \\(restarts\\)['"],btns\\(\\[\\['"]Low['"],['"]low['"]\\],\\[['"]Medium['"],['"]med['"]\\],\\[['"]High['"],['"]high['"]\\],\\[['"]Ultra['"],['"]ultra['"]\\]\\],GFX\\.preset,v=>\\{try\\{localStorage\\.setItem\\(['"]lwpzGfx['"],JSON\\.stringify\\(\\{preset:v,auto:GFX\\.auto\\?1:0,fps:GFX\\.fps\\?1:0\\}\\)\\)\\}catch\\(e\\)\\{\\}if\\(started\\)try\\{save\\(\\)\\}catch\\(e\\)\\{\\}location\\.reload\\(\\)\\}\\)\\);/,
+    `row('Quality (restarts)',btns([['Low','low'],['Medium','med'],['High','high'],['Extreme','extreme'],['Extensive','extensive'],['PC Mode','pc']],GFX.preset,v=>{try{localStorage.setItem('lwpzGfx',JSON.stringify({preset:v,auto:v==='pc'?0:(GFX.auto?1:0),fps:GFX.fps?1:0}))}catch(e){}if(started)try{save()}catch(e){}location.reload()}));`],
+    [/slider\\(50,150,5,GFX\\.pr\\*100/, `slider(50,300,5,GFX.pr*100`],
+    [/row\\(['"]Shadows['"],btns\\(\\[\\[['"]Off['"],0\\],\\[['"]Low['"],1\\],\\[['"]High['"],2\\]\\],GFX\\.sh,v=>\\{GFX\\.sh=v;GFX\\.shs=\\[[^;]+;/,
     `row('Shadow quality',btns([['Off',0],['Low',1],['Medium',2],['High',3],['Ultra',4]],GFX.sh,v=>{GFX.sh=v;GFX.shs=[512,1024,2048,3072,4096][v];`],
-    [`GFX.preset==='ultra'?2600:1500`,`GFX.preset==='extensive'?3000:GFX.preset==='extreme'?2200:1500`],
-    [`old.preset='ultra';`,`old.preset='extensive';`],
-    [`b.innerHTML='<span>✦ ULTRA GRAPHICS</span><small>ADAPTIVE MODE</small>';`,
-    `b.innerHTML='<span>✦ EXTENSIVE GRAPHICS</span><small>MAX QUALITY · ADAPTIVE MODE</small>';`]
+    [/GFX\\.preset===['"]ultra['"]\\?2600:1500/, `GFX.preset==='pc'?3200:GFX.preset==='extensive'?3000:GFX.preset==='extreme'?2200:1500`],
+    [/old\\.preset=['"]ultra['"];/, `old.preset='pc';`],
+    [/b\\.innerHTML=['"][^'"]*ULTRA GRAPHICS[^'"]*['"];/, `b.innerHTML='<span>✦ PC MODE · EXTENSIVE GRAPHICS</span><small>MAXIMUM VISUAL QUALITY</small>';`]
    ];
-   for(const [before,after] of patches){
-    if(!html.includes(before))throw new Error('Graphics patch anchor missing: '+before.slice(0,48));
-    html=html.replace(before,after);
+   for(const [pattern,replacement] of patches){
+    if(!pattern.test(html))throw new Error('Graphics patch anchor missing: '+String(pattern));
+    html=html.replace(pattern,replacement);
    }
    frame.srcdoc=html;
   }catch(e){

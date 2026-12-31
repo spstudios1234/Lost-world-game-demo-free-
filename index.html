@@ -89,7 +89,12 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    }
    // Santa event: repeat during nighttime gameplay, with independent persisted effect switches.
    const santaFxPatches=[
-    ["const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=12*60*1000,DUR=38;","const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=3*60*1000,DUR=38;"],
+    ["const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=12*60*1000,DUR=38;","const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=180*1000,DUR=38;"],
+    ["if(fired||!started||P.dead||DMLOCK||P.floor||!santaOn())return;","if(!started||P.dead||DMLOCK||P.floor||!santaOn())return;"],
+    ["fired=true;if(Date.now()-lastT()<COOL)return;","if(Date.now()-lastT()<COOL)return;"],
+    ["if(!run){if(now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;","if(!run){if(santaFxOff('moon')||now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;"],
+    ["function start(){if(!spr){spr=new THREE.Sprite","function start(){if(santaFxOff('moon'))return;if(!spr){spr=new THREE.Sprite"],
+    ["const x=t<14?0:t<14.9?sm(14,14.9,t):t<20.3?1:1-sm(20.3,22.2,t);B.txt.style.opacity=x.toFixed(3);","const x=santaFxOff('message')?0:(t<14?0:t<14.9?sm(14,14.9,t):t<20.3?1:1-sm(20.3,22.2,t));B.txt.style.opacity=x.toFixed(3);"],
     ["if(fired||!started||P.dead||DMLOCK||P.floor||!santaOn())return;","if(!started||P.dead||DMLOCK||P.floor||!santaOn())return;"],
     ["fired=true;if(Date.now()-lastT()<COOL)return;","if(Date.now()-lastT()<COOL)return;"],
     ["function jingle(pan,vol){try{if(!A.ctx||!A.fx||vol<.02)return;","function jingle(pan,vol){try{if(santaFxOff('bells')||!A.ctx||!A.fx||vol<.02)return;"],
@@ -106,7 +111,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    html=html.replace(santaAnchor,santaAnchor+fxHelper);
    for(const [x,y] of santaFxPatches){if(!html.includes(x))throw new Error('Santa effect anchor missing: '+x.slice(0,80));html=html.replace(x,y)}
    const santaRows="row('Santa preview',btns([['Watch now','p']],'',()=>{";
-   const addRows=`const santaOpts=[['Moon silhouette','moon'],['Santa sleigh','sleigh'],['Reindeer','reindeer'],['Golden sparkle trail','trail'],['Santa bells','bells'],['Santa music','music']];santaOpts.forEach(([label,key])=>{let val=1;try{val=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[key]===0?0:1}catch(e){}row(label,btns([['On',1],['Off',0]],val,v=>{try{const q=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}');q[key]=v;localStorage.setItem('lwpzSantaFX',JSON.stringify(q))}catch(e){}build()}))});row('Snowfall',(()=>{const d=document.createElement('div');d.textContent='Always ON · independent of Santa Event';return d})());`;
+   const addRows=`const santaOpts=[['Moon silhouette','moon'],['Santa sleigh','sleigh'],['Reindeer','reindeer'],['Golden sparkle trail','trail'],['Santa bells','bells'],['Santa music','music'],['Santa message','message']];santaOpts.forEach(([label,key])=>{let val=1;try{val=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[key]===0?0:1}catch(e){}row(label,btns([['On',1],['Off',0]],val,v=>{try{const q=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}');q[key]=v;localStorage.setItem('lwpzSantaFX',JSON.stringify(q))}catch(e){}build()}))});row('Snowfall',(()=>{const d=document.createElement('div');d.textContent='Always ON · independent of Santa Event';return d})());`;
    if(!html.includes(santaRows))throw new Error('Santa settings UI anchor missing');
    html=html.replace(santaRows,addRows+santaRows);
    // Keep ambient snowfall independent: do not hide or mute the world's regular snow.

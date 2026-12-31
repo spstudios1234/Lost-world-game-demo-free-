@@ -71,7 +71,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
     [/row\\('Shadows',btns\\(\\[\\['Off',0\\],\\['Low',1\\],\\['High',2\\]\\],GFX\\.sh,v=>\\{GFX\\.sh=v;GFX\\.shs=\\[512,1024,2048\\]\\[v\\];/,
     `row('Shadow quality',btns([['Off',0],['Low',1],['Medium',2],['High',3],['Ultra',4]],GFX.sh,v=>{GFX.sh=v;GFX.shs=[512,1024,2048,3072,4096][v];`],
     [/GFX\\.preset===['"]ultra['"]\\?2600:1500/, `GFX.preset==='pc'?3200:GFX.preset==='extensive'?3000:GFX.preset==='extreme'?2200:1500`],
-    [/old\\.preset=['"]ultra['"];/, `old.preset='pc';`],
+    [/old\\.preset=['"]ultra['"];/, `if(!confirm('PC MODE WARNING\\n\\nThis graphics mode is designed for powerful desktop PCs. It is not recommended for mobile devices. If you continue on a phone or tablet, you may experience severe lag, overheating, or crashes.\\n\\nContinue and activate PC Mode?'))return;old.preset='pc';`],
     [/b\\.innerHTML=['"][^'"]*ULTRA GRAPHICS[^'"]*['"];/, `b.innerHTML='<span>✦ PC MODE · EXTENSIVE GRAPHICS</span><small>MAXIMUM VISUAL QUALITY</small>';`]
    ];
    for(const [pattern,replacement] of patches){

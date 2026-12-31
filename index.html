@@ -97,7 +97,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
     ["if(!ev.music&&t>3.4){ev.music=true;startMusic()}","if(!ev.music&&t>3.4){ev.music=true;if(!santaFxOff('music'))startMusic()}"],
     ["const u=clamp((t-4)/26,0,1),fly=t>=4&&t<30.5;B.root.visible=fly;","const u=clamp((t-4)/26,0,1),fly=t>=4&&t<30.5;B.root.visible=fly&&!santaFxOff('sleigh');"],
     ["for(const d of B.deer){const a=ph+d.ph;","for(const d of B.deer){d.g.visible=!santaFxOff('reindeer');const a=ph+d.ph;"],
-    ["if(n>0){const tl=new THREE.Vector3(-3.4,.6,0);","if(n>0&&!santaFxOff('trail')){const tl=new THREE.Vector3(-3.4,.6,0);"]
+    ["if(n>0){const tl=new THREE.Vector3(-3.4,.6,0);","if(n>0&&!santaFxOff('trail')){const tl=new THREE.Vector3(-3.4,.6,0);"],
+    ["if(!run){if(now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;","if(!run){if(santaFxOff('moon')||now<cool||mv<.6||(typeof santaActive==='function'&&santaActive()))return;"]
    ];
    const fxHelper="const santaFxOff=k=>{try{return JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[k]===0}catch(e){return false}};";
    const santaAnchor="const santaOn=()=>{try{return JSON.parse(localStorage.getItem('lwpzGfx')||'{}').santa!==0}catch(e){return true}};";

@@ -89,6 +89,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    }
    // Santa event: repeat during nighttime gameplay, with independent persisted effect switches.
    const santaFxPatches=[
+    ["SN.pts.material.opacity=.85*e","SN.pts.material.opacity=(window.LW_WINTER===0?0:.85*e)"],
+    ["b.g.visible=dl>.4&&!window.LW_WINTER","b.g.visible=dl>.4"],
     ["const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=12*60*1000,DUR=38;","const PI2=Math.PI*2,KEY='lwpzSantaT',COOL=120*1000,DUR=56;"],
     ["ev={t:0,ph:0,acc:0,fx,fz,rx:-fz,rz:fx,bx:P.x,bz:P.z,gy,music:false,ch:[0,0,0],txt:0,pw:0};","ev={t:0,ph:0,acc:0,fx,fz,rx:-fz,rz:fx,bx:P.x,bz:P.z,gy,music:false,ch:[0,0,0],txt:0,pw:0};try{if(window.santaMoon&&!santaFxOff('moon'))window.santaMoon()}catch(e){}"],
     ["if(fired||!started||P.dead||DMLOCK||P.floor||!santaOn())return;","if(!started||P.dead||DMLOCK||P.floor||!santaOn())return;"],
@@ -110,8 +112,9 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020509}
    ];
    const fxHelper="const santaFxOff=k=>{try{return JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[k]===0}catch(e){return false}};";
    const santaAnchor="const santaOn=()=>{try{return JSON.parse(localStorage.getItem('lwpzGfx')||'{}').santa!==0}catch(e){return true}};";
+   const winterInit="window.LW_WINTER=(()=>{try{return localStorage.getItem('lwpz_winter')==='0'?0:1}catch(e){return 1}})();";
    if(!html.includes(santaAnchor))throw new Error('Santa settings anchor missing');
-   html=html.replace(santaAnchor,santaAnchor+fxHelper);
+   html=html.replace(santaAnchor,winterInit+santaAnchor+fxHelper);
    for(const [x,y] of santaFxPatches){if(!html.includes(x))throw new Error('Santa effect anchor missing: '+x.slice(0,80));html=html.replace(x,y)}
    const santaRows="row('Santa preview',btns([['Watch now','p']],'',()=>{";
    const addRows=`const santaOpts=[['Moon silhouette','moon'],['Santa sleigh','sleigh'],['Reindeer','reindeer'],['Golden sparkle trail','trail'],['Santa bells','bells'],['Santa music','music'],['Santa message','message']];santaOpts.forEach(([label,key])=>{let val=1;try{val=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}')[key]===0?0:1}catch(e){}row(label,btns([['On',1],['Off',0]],val,v=>{try{const q=JSON.parse(localStorage.getItem('lwpzSantaFX')||'{}');q[key]=v;localStorage.setItem('lwpzSantaFX',JSON.stringify(q))}catch(e){}build()}))});{let snow=1;try{snow=localStorage.getItem('lwpz_winter')==='0'?0:1}catch(e){}row('Snowfall',btns([['On',1],['Off',0]],snow,v=>{try{localStorage.setItem('lwpz_winter',v?'1':'0')}catch(e){}window.LW_WINTER=v?1:0;build()}))}`;

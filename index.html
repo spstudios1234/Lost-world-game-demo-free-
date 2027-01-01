@@ -210,7 +210,7 @@ scene.add(P.m);
    html=html.replace(characterAnchor,characterUpgrade);
 
    // PROJECT ZERO COMPANION TAMING UPGRADE
-   const feedOld="function feed(w){S.berry--;w.trust=Math.min(100,w.trust+w.s.gain);snd(500,.15,'sine');if(w.trust>=100){w.tamed=1;w.hp=w.max;let n='';try{n=prompt('Name your '+w.s.n,w.s.n.split(' ')[0])}catch(e){}w.name=n||w.s.n.split(' ')[0];w.ownerName=window.lwName||'Player';if(w.affinityBar)w.affinityBar.draw();S.coins+=20;msg(w.name+' is now your companion! +20 coins',3500);snd(800,.5,'sine');save()}else msg('Trust '+w.trust+'%')}";
+   const feedOld="function feed(w){S.berry--;w.trust=Math.min(100,w.trust+w.s.gain);snd(500,.15,'sine');if(w.trust>=100){w.tamed=1;w.hp=w.max;let n='';try{n=prompt('Name your '+w.s.n,w.s.n.split(' ')[0])}catch(e){}w.name=n||w.s.n.split(' ')[0];S.coins+=20;msg(w.name+' is now your companion! +20 coins',3500);snd(800,.5,'sine');save()}else msg('Trust '+w.trust+'%')}";
    const feedNew="function feed(w){S.berry--;w.trust=Math.min(100,(w.trust||0)+w.s.gain);w.affinity=Math.min(100,(w.affinity??25)+22);if(w.affinityBar)w.affinityBar.draw();w.bondXP=(w.bondXP||0)+25;snd(500,.15,'sine');if(w.trust>=100){w.tamed=1;w.hp=w.max;w.lv=Math.max(1,w.lv||1);w.command='follow';let n='';try{n=prompt('Name your '+w.s.n,w.s.n.split(' ')[0])}catch(e){}w.name=n||w.s.n.split(' ')[0];S.coins+=20;msg(w.name+' is now your companion! +20 coins',3500);snd(800,.5,'sine');save()}else msg('Bonding: '+w.trust+'% · '+(w.trust>=75?'Almost loyal':w.trust>=50?'Trust growing':'Building trust'),1800)}";
    if(!html.includes(feedOld))throw new Error('Taming feed function anchor missing');
    html=html.replace(feedOld,feedNew);
@@ -222,7 +222,9 @@ scene.add(P.m);
    const loadNew="d.tamed=1;d.name=t.name;d.lv=t.lv||1;d.trust=t.trust||100;d.affinity=t.affinity??100;d.ownerName=t.ownerName||window.lwName||'Player';if(d.affinityBar)d.affinityBar.draw();d.bondXP=t.xp||0;d.command=t.cmd||'follow';d.stay=d.command==='stay'||d.command==='rest'?1:0";
    if(!html.includes(loadOld))throw new Error('Companion restore anchor missing');
    html=html.replace(loadOld,loadNew);
-   const aiOld="if(d.tamed){const e=d.stay?null:near(d,o=>!o.tamed&&(o.s.d=='c'),12);\n if(e&&s.d=='h'&&k0(d)){tx=e.x;tz=e.z;go=1;if(dist(d,e)<2.5*s.s+1&&d.cd<=0){hurt(e,10+d.lv*2,d);d.cd=1}}\n else if(!d.stay&&dp>7){tx=P.x;tz=P.z;go=1;sp*=1.5}}";
+   const aiOld=`if(d.tamed){const e=d.stay?null:near(d,o=>!o.tamed&&(o.s.d=='c'),12);
+ if(e&&s.d=='h'&&k0(d)){tx=e.x;tz=e.z;go=1;if(dist(d,e)<2.5*s.s+1&&d.cd<=0){hurt(e,10+d.lv*2,d);d.cd=1}}
+ else if(!d.stay&&dp>7){tx=P.x;tz=P.z;go=1;sp*=1.5}}`;
    const aiNew="if(d.tamed){const cmd=d.command||'follow';if(cmd==='protect'){const e=near(d,o=>!o.tamed&&o.s.d==='c'&&!o.boss,24);if(e&&s.d==='h'&&k0(d)){tx=e.x;tz=e.z;go=1;if(dist(d,e)<2.5*s.s+1&&d.cd<=0){hurt(e,10+d.lv*2,d);d.cd=1}}else if(dp>7){tx=P.x;tz=P.z;go=1;sp*=1.5}}else if(cmd==='explore'){if(!d.tx||Math.hypot(d.tx-d.x,d.tz-d.z)<2){d.tx=cl(d.x+(R()-.5)*24,-(IR+5),IR+5);d.tz=cl(d.z+(R()-.5)*24,-(IR+5),IR+5)}tx=d.tx;tz=d.tz;go=1;sp*=.8}else if(cmd==='stay'||cmd==='rest'){d.stay=1;go=0}else{d.stay=0;if(dp>7){tx=P.x;tz=P.z;go=1;sp*=1.5}}}";
    if(!html.includes(aiOld))throw new Error('Companion AI anchor missing');
    html=html.replace(aiOld,aiNew);
